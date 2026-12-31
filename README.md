@@ -39,42 +39,36 @@ ls ~/.codex/skills/ | grep acc-       # Codex 用户
 > 没装成功？`npx skills add chuyinweilai/acc-skills` 装完若报 `styleText` / `Map.groupBy` 之类的错，
 > 那是 **Node 版本问题**（`npx` 用了旧 Node）。确认 `node -v` ≥ 22.20 后重跑即可，文件本身已经装好。
 
-### 第 1 步：在项目里开一桌（建 change 目录）
+### 第 1 步：把材料交给 AI（人只做这个）
 
-打开你要验收的那个项目（例：`iregulation-portal-arch2`），建一个 change 目录：
+你只需要**把验收要用的材料给 Agent**，不要自己写任何文件：
 
-```bash
-mkdir -p .acceptance/changes/<change-id>/evidence
-```
+- **PRD / 需求说明**（必须）
+- 设计稿 / Figma 节点（有 UI 时）
+- 前后端系分（可选）
+- 改动范围：PR / commit / diff（可选，开发后补）
 
-`<change-id>` 自己起，例如 `order-drawer-refresh`、`2026-12-31-xxx`。
+**一句话对 Agent 说**（任何 CLI 里）：
 
-### 第 2 步：写「验收标准」（3–5 条 P0）
+> 按 `acc-*` 的验收流程，用这份 PRD 生成验收模型：`<PRD 链接或正文>`，change-id 叫 `<change-id>`。
 
-在新目录里建 `acceptance-model.yaml`，照抄示例改：
+### 第 2 步：AI 生成「验收模型」（人只确认）
 
-```yaml
-version: 1
-changeId: order-drawer-refresh
-frozenAt: 2026-12-31T12:00:00+08:00
-owner: qa-owner
-status: frozen
-acceptancePoints:
-  - id: ACC-DRAWER-01
-    priority: P0
-    scenario: 点击行内「编辑」打开订单详情抽屉
-    source: PRD §3.2
-    assertions:
-      - URL 包含 orderId=ORD-1001
-      - dialog 名称为「订单详情」且仅出现 1 次
-    requiredEvidence: [screenshot, trace]
-```
+Agent 会自己做两件事：
 
-要点：
-- 每条写**可观察的期望**（数值/文本/可见性），别写"符合预期"
-- `priority` 只标 3–5 条 P0，别全标 P0
-- `status: frozen` 表示判据已冻结（之后要改走 `.acceptance/templates/change-request.md`）
-- 完整示例：`scaffold/examples/order-drawer-refresh/acceptance-model.yaml`
+1. **建目录**：`.acceptance/changes/<change-id>/evidence/`
+2. **写 `acceptance-model.yaml`**：从 PRD 里抽 3–5 条 P0，每条带「可观察期望 + 证据类型 + 来源」
+
+你要做的**只有确认**：
+
+- 那些 P0 对不对？（挑错就让它改）
+- `owner` 写谁？（**不能是实现代码的人**，一般是 QA / 需求方）
+- 确认无误后说「冻结」→ 它在 yaml 里写 `status: frozen` + `version` + `sha256`
+
+> 判据必须**先于代码**冻结；编码后要改，走 `.acceptance/templates/change-request.md`（5 步，见 §1.6）。
+> 注意：`owner` 必须是需求方 / QA / UED 中的人，**不能是实现者自己**。
+
+> 想看看生成结果长什么样：`scaffold/examples/order-drawer-refresh/acceptance-model.yaml`。
 
 ### 第 3 步：让 AI 去采证据（真浏览器）
 

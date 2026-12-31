@@ -31,7 +31,7 @@
 | 环节 | 需要什么 | skill | 状态 | 说明 |
 | --- | --- | --- | --- | --- |
 | **① 判据前置与冻结** | PRD/Figma/系分 → 可判定验收项 | `acc-model` | **已有 0.1.0** | 从 PRD/Figma/系分/UAT 生成 `acceptance-model.yaml`；人只给材料 + 确认 |
-| | 回看 fe-specs 的功能验收清单 | `acc-review` | **已有 0.1.0** | 把开发视角 spec 改写成验收视角 + 缺口清单 |
+| | 回看功能验收清单（fe-specs / OpenSpec / 任意 spec） | `acc-review` | **已有 0.1.0** | 把开发视角 spec 改写成验收视角 + 缺口清单 |
 | | 验收项评审 / 变更 5 步 | `acc-change` | **已有 0.1.0** | 01.6：新增/修订/作废、changeReason、受影响重跑 |
 | | 清单驱动人工验收 | `acc-checklist` | **已有 0.1.0** | 01.5：A 先决 → B 证据可信度 → C 逐条 P0 → D 原始证据 → E 机器判不了 → F 结论 → R 问题记录 |
 | **② 证据采集** | 真浏览器跑 P0、截图/几何/axe/trace | `ai-regression-acceptance` 的 Playwright 模板 | **已有** | 复用；`toHaveScreenshot` 基线 |
@@ -74,9 +74,9 @@
 
 ### 3.1c `acc-review`（已有 0.1.0）
 
-- **做什么**：回看 **fe-specs 的功能验收清单**（spec.md 的功能链路断言/边界场景/处理规则），按验收判据标准逐条审查
+- **做什么**：回看 **功能验收清单**（fe-specs 的 spec.md / OpenSpec 的 changes / 任意 spec：功能链路断言、边界场景、处理规则），按验收判据标准逐条审查
 - **查什么**：可观察 / 可判定 / 有证据类型 / 有边界反向 / 可复现 / 可回溯 / 有优先级 / 不越界（UED）
-- **为什么**：fe-specs 的清单是**开发视角**，不能直接当最终判据
+- **为什么**：spec 的清单是**开发视角**，不能直接当最终判据
 - **输出**：改写后的 `acceptance-model.yaml` + `gap-list.md`（缺口清单）
 
 ### 3.2 `acc-change`（已有 0.1.0）
@@ -203,6 +203,50 @@ acc-verifier/
 
 - SKILL.md 里必须原文保留这几条硬约束：不许无证据宣称通过、不许把 AI 自述当最终证据、不许自动 `--update-snapshots`、不许裁决看 Builder 总结
 - 所有产物固定落 `.acceptance/changes/<change-id>/`，不发明新路径
+
+## 6.5 两个 change 的区别（spec 工具的 change vs 验收的 change）
+
+同名不同物。**它们不是一回事，也不互相取代**，只是可以**共用同一个 `<change-id>`** 互相引用。
+
+| | **spec 工具的 change**（fe-specs / OpenSpec） | **验收的 change**（本工具） |
+| --- | --- | --- |
+| 中文说法 | 一次需求变更 / 迭代 | 一次「验收单元」 |
+| 是什么 | 开发的过程产物：`spec.md` / `design.md` / `tasks.md` / `apis` / `figma-dsl` | 验收的产物：`acceptance-model.yaml` / `evidence` / `verdict` / `checklist` |
+| 谁在看 | 开发：怎么实现、改哪些文件、任务清单 | QA / 验收人：判据是什么、证据在哪、过没过 |
+| 生命周期 | 需求开始 → 实现 → 收尾（归档） | 判据冻结 → 采证据 → 裁决 → 门禁 |
+| 路径 | fe-specs：`.fe-specs/changes/<change>/`；OpenSpec：`openspec/changes/<change>/` | `.acceptance/changes/<change-id>/` |
+| 关系 | 开发视角（"我打算怎么实现"） | 验收视角（"按什么判它对不对"） |
+
+> 一个 spec 工具的 change 通常对应 1 个验收 change；**用同一个 `<change-id>` 对齐**，两边能对上。
+> `acc-review` 就是把前者（开发视角清单）翻成后者（验收视角判据）的桥。
+
+### 完整开发流程怎么用（一条链）
+
+```plain
+① 需求：PRD / Figma / 前后端系分
+        ↓
+② spec 工具（fe-specs / OpenSpec）或人工 → changes/<change-id>/   （spec.md / design.md / tasks.md）
+        ↓
+③ 开发（fe-spec-run / 编码）
+        ↓
+④ 【验收 · 本工具】
+   acc-review  → 回看功能验收清单（spec 工具产出）→ acceptance-model.yaml + gap-list
+   （或 acc-model 直接拿 PRD 生成 · 可选）
+        ↓  owner 确认 → frozen
+   采证据（Playwright）→ evidence/ + evidence-manifest.json
+        ↓
+   acc-verifier（新会话）→ verdict.json
+        ↓
+   gate.mjs → 非 PASS 阻断
+        ↓
+   acc-checklist → 人工验收（A–F + R 区）
+```
+
+**要点**：
+- spec 工具的 change 是「开发怎么写」；验收的 change 是「按什么判它对不对」——**两套产物，不互相替代**。
+- 用**同一个 change-id** 对齐（`.fe-specs/changes/x` 或 `openspec/changes/x` ↔ `.acceptance/changes/x`）。
+- 没有 spec 工具也能跑：用 `acc-model` 直接拿 PRD + Figma 生成验收模型（`acc-review` 是可选的加速/转换）。
+- 本工具**不产出**前端系分；前端系分属于开发前的设计，由前端 / fe-spec 工具产出、作为输入给验收。
 
 ## 7\. 不要做的事
 

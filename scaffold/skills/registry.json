@@ -34,7 +34,7 @@
       "status": "exists",
       "form": "skill",
       "owner": "QA",
-      "note": "回看 fe-specs 的功能验收清单：改写为 acceptance-model + 缺口清单"
+      "note": "回看功能验收清单（fe-specs / OpenSpec / 任意 spec）：改写为 acceptance-model + 缺口清单"
     },
     {
       "name": "acc-change",

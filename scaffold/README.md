@@ -21,7 +21,7 @@ schemas/
 skills/
   registry.json        # Skill 登记表（与语雀 09 同步）
   acc-model/SKILL.md         # 从 PRD/Figma/系分 生成 acceptance-model.yaml
-  acc-review/SKILL.md        # 回看 fe-specs 的功能验收清单 → acceptance-model + 缺口
+  acc-review/SKILL.md        # 回看功能验收清单（fe-specs / OpenSpec / 任意 spec）
   acc-verifier/SKILL.md      # 独立裁决（fresh context + 双模型）
   acc-change/SKILL.md        # 验收模型轻量变更 5 步
   acc-checklist/SKILL.md     # 人工验收清单

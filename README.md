@@ -74,7 +74,7 @@ Agent 会自己做两件事：
 
 > 想看看生成结果长什么样：`scaffold/examples/order-drawer-refresh/acceptance-model.yaml`。
 >
-> **已有 fe-specs 的功能验收清单？** 让 **acc-review** 回看一下：把开发视角的 spec 清单改写成验收视角的 `acceptance-model.yaml` + 缺口清单（可观察/可判定/证据类型/边界/可回溯/优先级）。
+> **已有功能验收清单（fe-specs / OpenSpec / 任意 spec）？** 让 **acc-review** 回看一下：把开发视角的 spec 清单改写成验收视角的 `acceptance-model.yaml` + 缺口清单（可观察/可判定/证据类型/边界/可回溯/优先级）。
 
 ### 第 3 步：让 AI 去采证据（真浏览器）
 
@@ -121,7 +121,7 @@ node .acceptance/scripts/gate.mjs --verdict .acceptance/changes/<change-id>/verd
 | 你想干嘛 | 对 Agent 说 | skill |
 | --- | --- | --- |
 | 定判据（PRD/Figma → 验收项） | "用 acc-model，基于 PRD 生成验收模型" | `acc-model` |
-| 回看 fe-specs 的验收清单 | "用 acc-review 回看这个 spec 的功能验收清单" | `acc-review` |
+| 回看功能验收清单 | "用 acc-review 回看这个 spec 的功能验收清单" | `acc-review` |
 | 采证据、跑 P0 | "用 Playwright 跑 P0，出证据清单" | `ai-regression-acceptance` 的 Playwright 模板 |
 | 独立裁决 | "用 acc-verifier 对这个 commit 做独立裁决" | `acc-verifier` |
 | 设计稿 vs 实现对照 | "用 acc-ui-compare 对设计稿" | `acc-ui-compare` |

@@ -1,25 +1,25 @@
 ---
 name: acc-review
-description: 回看 fe-specs 产出的「功能验收清单」（spec.md 的功能链路断言/边界场景/处理规则），按验收判据标准逐条审查：可观察、可判定、连到证据、有边界、可复现、可回溯、有优先级；产出改写后的 acceptance-model.yaml + 缺口清单。开发视角的清单不能直接当最终判据，这个 skill 负责把它翻译成验收视角。
+description: 回看「功能验收清单」（来自 fe-specs / OpenSpec / 任意 spec 的验收断言：功能链路断言、边界场景、处理规则、requirements/scenarios），按验收判据标准逐条审查：可观察、可判定、连到证据、有边界、可复现、可回溯、有优先级；产出改写后的 acceptance-model.yaml + 缺口清单。开发视角的清单不能直接当最终判据，这个 skill 负责把它翻译成验收视角。
 ---
 
-# acc-review — 回看 fe-specs 的功能验收清单
+# acc-review — 回看功能验收清单（fe-specs / OpenSpec / 任意 spec）
 
-> 输入是**开发视角**的验收清单（`fe-specs` 的 spec），不是最终判据。
+> 输入是**开发视角**的验收清单（`fe-specs` 的 spec、`OpenSpec` 的 changes、或任意 spec 文档），不是最终判据。
 > 你把它当作「候选判据」审一遍：**补齐、改写、标缺口**，产出可用的 `acceptance-model.yaml`。
 
 ## 何时用
 
 用户说：
-- "回看 fe-specs 的功能验收清单"
+- "回看 fe-specs / OpenSpec 的功能验收清单"
 - "把这个 spec 的验收断言过一遍 / 把关一下"
-- "用 fe-specs 的清单生成 acceptance-model"
+- "用这份 spec 的清单生成 acceptance-model"
 
 ## 输入
 
 | 输入 | 来源 | 必须 |
 | --- | --- | --- |
-| fe-specs 的 spec.md | `.fe-specs/changes/<id>/specs/*/spec.md` | ✅ |
+| spec 清单（任一） | fe-specs：`.fe-specs/changes/<id>/specs/*/spec.md`；OpenSpec：`openspec/changes/<id>/specs/*.md`；或任意 spec.md | ✅ |
 | PRD | 语雀/文档 | ✅（判据溯源） |
 | Figma 节点（有 UI 时） | figma-cli / MCP | 有 UI 时 ✅ |
 | 前后端系分 | 可选 | 否 |
@@ -38,7 +38,7 @@ description: 回看 fe-specs 产出的「功能验收清单」（spec.md 的功�
 | 7 | **优先级** | P0 / P1 / P2 分了吗？ | 给 P0 3–5 条 |
 | 8 | **不越界** | 是不是把"好不好看/UED 判断"写成了断言？ | 标为"人工(UED)项"，不进机器断言 |
 
-> 同时输出**缺口清单**：fe-specs 里没写、但验收必须有的（例：缺反向用例、缺证据类型、缺 P0 分级）。
+> 同时输出**缺口清单**：spec 里没写、但验收必须有的（例：缺反向用例、缺证据类型、缺 P0 分级）。
 
 ## 做什么（步骤）
 
@@ -60,11 +60,11 @@ description: 回看 fe-specs 产出的「功能验收清单」（spec.md 的功�
 
 ## 关键边界（不要越界）
 
-- **不要把 fe-specs 的清单原样当 `acceptance-model.yaml`**：它是开发视角（"我会这样验"），不是用户/QA 的"什么算对"
+- **不要把 spec 的清单原样当 `acceptance-model.yaml`**：它是开发视角（"我会这样验"），不是用户/QA 的"什么算对"
 - **不要替人下结论**：改写后标 `status: draft`，等 owner 确认才 `frozen`
 - **不要略过"证据类型"**：清单里写"验证通过"但没有证据类型，一律标缺口
 - **不要**用"单测过了"当验收通过
 
 ## 一句话
 
-> fe-specs 的清单 = **实现者视角**；本 skill = 把它**翻译成验收视角**（可观察 + 有证据 + 有优先级），并指出它还缺什么。
+> spec 的清单 = **实现者视角**；本 skill = 把它**翻译成验收视角**（可观察 + 有证据 + 有优先级），并指出它还缺什么。

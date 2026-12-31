@@ -1,0 +1,31 @@
+{
+  "$comment": "UI 对照 rubric v0（8 条，0/1/2），来自 Figma 做法的可落地部分。硬证据 1-4 可自动判，5-8 给线索由人复核。",
+  "version": "v0",
+  "items": [
+    { "id": "UI-1", "key": "留白/空白", "kind": "hard", "score_max": 2, "evidence": ["screenshot", "geometry"],
+      "zero": "大块空白或内容被压扁，留白没有意图",
+      "full": "留白有意图、比例合理" },
+    { "id": "UI-2", "key": "对齐/间距", "kind": "hard", "score_max": 2, "evidence": ["geometry"],
+      "zero": "错位或间距不均（超出容差）",
+      "full": "齐整，悬差 ≤ 1px" },
+    { "id": "UI-3", "key": "重叠/裁切/溢出", "kind": "hard", "score_max": 2, "evidence": ["screenshot", "hit-test"],
+      "zero": "文字被遮、长内容溢出视口",
+      "full": "无遮挡、长内容可滚动" },
+    { "id": "UI-4", "key": "数据↔视觉一致", "kind": "hard", "score_max": 2, "evidence": ["numeric-assert"],
+      "zero": "进度条与真实值不符、显示 NaN",
+      "full": "图表/数字与数据一致" },
+    { "id": "UI-5", "key": "文本截断/换行", "kind": "clue", "score_max": 2, "evidence": ["dom", "screenshot"],
+      "zero": "省略号错误、断词",
+      "full": "按规范换行或省略" },
+    { "id": "UI-6", "key": "对比度/可读性", "kind": "clue", "score_max": 2, "evidence": ["axe", "color-parse"],
+      "zero": "critical/serious 违规",
+      "full": "达到 AA" },
+    { "id": "UI-7", "key": "状态语义", "kind": "clue", "score_max": 2, "evidence": ["screenshot", "state-class"],
+      "zero": "选中/禁用/错误态缺失或混淆",
+      "full": "状态清晰、可辨" },
+    { "id": "UI-8", "key": "设计 token 一致", "kind": "clue", "score_max": 2, "evidence": ["structure"],
+      "zero": "写死近似值，未使用设计 token",
+      "full": "颜色/间距/字号均来自 token 变量" }
+  ],
+  "boundary": "好不好看 / 是否符合设计意图 仍归 UED 人裁；本表只做可判定的部分。"
+}

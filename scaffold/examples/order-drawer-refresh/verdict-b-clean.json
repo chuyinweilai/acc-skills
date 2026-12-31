@@ -1,0 +1,18 @@
+{
+  "changeId": "order-drawer-refresh",
+  "commit": "9f2c1ab",
+  "acceptanceVersion": "v1",
+  "acceptanceHash": "sha256:abcd1234",
+  "model": "claude-4.5",
+  "items": [
+    { "id": "ACC-DRAWER-01", "priority": "P0", "status": "PASS",
+      "actual": "dialog 可见；heading count=1；URL=/orders?orderId=ORD-1001",
+      "evidence": ["evidence/screenshots/drawer-open.png"] },
+    { "id": "ACC-DRAWER-02", "priority": "P0", "status": "PASS",
+      "actual": "宽度 560.2px；标题中心差 0.5px",
+      "evidence": ["evidence/geometry.json"] },
+    { "id": "ACC-DRAWER-03", "priority": "P1", "status": "PASS",
+      "actual": "空态文案「暂无订单」可见",
+      "evidence": ["evidence/screenshots/empty.png"] }
+  ]
+}

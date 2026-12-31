@@ -1,0 +1,43 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "acceptance-verdict.schema.json",
+  "title": "Acceptance Verdict",
+  "type": "object",
+  "required": ["changeId", "commit", "acceptanceVersion", "acceptanceHash", "items", "conclusion"],
+  "properties": {
+    "changeId": { "type": "string" },
+    "commit": { "type": "string", "minLength": 7 },
+    "acceptanceVersion": { "type": "string" },
+    "acceptanceHash": { "type": "string", "pattern": "^sha256:" },
+    "conclusion": { "enum": ["PASS", "FAIL", "BLOCKED"] },
+    "verifiers": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["id", "model", "context"],
+        "properties": {
+          "id": { "type": "string" },
+          "model": { "type": "string" },
+          "context": { "enum": ["fresh"] }
+        }
+      }
+    },
+    "items": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["id", "priority", "status"],
+        "properties": {
+          "id": { "type": "string" },
+          "priority": { "enum": ["P0", "P1", "P2"] },
+          "status": { "enum": ["PASS", "FAIL", "BLOCKED", "WAIVED", "ESCALATED"] },
+          "expected": { "type": "string" },
+          "actual": { "type": "string" },
+          "evidence": { "type": "array", "items": { "type": "string" } },
+          "notes": { "type": "string" },
+          "verdicts": { "type": "object" }
+        }
+      }
+    }
+  }
+}

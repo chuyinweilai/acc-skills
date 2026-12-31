@@ -1,0 +1,26 @@
+{
+  "name": "@antskill/acc-change",
+  "version": "0.0.1",
+  "description": "验收模型轻量变更（01.6）：开发中/测试中发现需求或设计调整时，5 步改完 acceptance-model，留痕不丢门禁。",
+  "author": "cx385918",
+  "license": "MIT",
+  "main": "SKILL.md",
+  "files": [
+    "SKILL.md",
+    ".claude-skill.json",
+    "postinstall.js",
+    "preuninstall.js"
+  ],
+  "scripts": {
+    "postinstall": "node postinstall.js",
+    "preuninstall": "node preuninstall.js"
+  },
+  "keywords": [
+    "agent-skill",
+    "acceptance",
+    "ai-acceptance"
+  ],
+  "publishConfig": {
+    "registry": "https://registry.antgroup-inc.cn"
+  }
+}

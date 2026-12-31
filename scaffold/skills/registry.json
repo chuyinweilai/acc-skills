@@ -1,0 +1,106 @@
+{
+  "$comment": "AI 验收 Skill 登记表（与语雀 09 文档同步）。status: exists | modify | todo",
+  "naming": {
+    "prefix": "acc-",
+    "entry": "ai-regression-acceptance",
+    "scripts": [
+      "tier.mjs",
+      "gate.mjs",
+      "check-ui.mjs",
+      "merge-verdicts.mjs",
+      "check-evidence.mjs"
+    ]
+  },
+  "skills": [
+    {
+      "name": "ai-regression-acceptance",
+      "stage": "01/02",
+      "status": "modify",
+      "form": "skill",
+      "owner": "前端/QA",
+      "gap": "补 frozen/version/hash 与变更后仅重跑受影响项"
+    },
+    {
+      "name": "acc-change",
+      "stage": "01",
+      "status": "todo",
+      "form": "skill",
+      "owner": "QA",
+      "gap": "01.6 的 5 步变更、changeReason/version+1/superseded"
+    },
+    {
+      "name": "acc-checklist",
+      "stage": "01",
+      "status": "todo",
+      "form": "skill",
+      "owner": "QA",
+      "gap": "01.5 清单：A–F + R 区、机器结论 + 人复核两栏"
+    },
+    {
+      "name": "acc-verifier",
+      "stage": "03",
+      "status": "todo",
+      "form": "skill",
+      "owner": "验收 Agent 设计者",
+      "gap": "fresh context + 双模型 + ESCALATED，禁止读 Builder 会话"
+    },
+    {
+      "name": "acc-ui-compare",
+      "stage": "02",
+      "status": "todo",
+      "form": "skill",
+      "owner": "UED/前端",
+      "gap": "Figma MCP + 8 条 UI rubric（08）"
+    },
+    {
+      "name": "acc-blindtest",
+      "stage": "04",
+      "status": "todo",
+      "form": "skill",
+      "owner": "QA/测试开发",
+      "gap": "seed defects、FAR/FRR、Wilson CI"
+    },
+    {
+      "name": "acc-metrics",
+      "stage": "06",
+      "status": "todo",
+      "form": "skill",
+      "owner": "前端负责人",
+      "gap": "月度报告、成本一行、逃逸缺陷归因"
+    }
+  ],
+  "scripts": [
+    {
+      "name": "tier.mjs",
+      "stage": "05",
+      "status": "exists"
+    },
+    {
+      "name": "gate.mjs",
+      "stage": "05",
+      "status": "exists"
+    },
+    {
+      "name": "check-evidence.mjs",
+      "stage": "02",
+      "status": "exists"
+    },
+    {
+      "name": "check-ui.mjs",
+      "stage": "02",
+      "status": "exists"
+    },
+    {
+      "name": "merge-verdicts.mjs",
+      "stage": "03",
+      "status": "exists"
+    }
+  ],
+  "publish": {
+    "registry": "https://registry.antgroup-inc.cn",
+    "scope": "@antskill",
+    "installer": "tnpx @antskill/agentic-installer <pkg>",
+    "script": "scaffold/skills/publish.mjs",
+    "status_note": "本地包结构已就绪(package.json/.claude-skill.json/postinstall)；发布前需 tnpm login"
+  }
+}

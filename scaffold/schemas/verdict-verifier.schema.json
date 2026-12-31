@@ -1,0 +1,29 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "verifier-single.schema.json",
+  "title": "Single Verifier Output",
+  "type": "object",
+  "required": ["changeId", "commit", "items"],
+  "properties": {
+    "changeId": { "type": "string" },
+    "commit": { "type": "string", "minLength": 7 },
+    "acceptanceVersion": { "type": "string" },
+    "acceptanceHash": { "type": "string" },
+    "model": { "type": "string" },
+    "items": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["id", "priority", "status"],
+        "properties": {
+          "id": { "type": "string" },
+          "priority": { "enum": ["P0", "P1", "P2"] },
+          "status": { "enum": ["PASS", "FAIL", "BLOCKED", "WAIVED"] },
+          "actual": { "type": "string" },
+          "evidence": { "type": "array", "items": { "type": "string" } },
+          "notes": { "type": "string" }
+        }
+      }
+    }
+  }
+}

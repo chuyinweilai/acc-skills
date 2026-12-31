@@ -1,0 +1,48 @@
+version: 1
+changeId: order-drawer-refresh
+frozenAt: 2026-12-31T12:00:00+08:00
+owner: qa-owner
+status: frozen
+sources:
+  prd: "PRD §3.2"
+  design: "Figma frame 12:3"
+acceptancePoints:
+  - id: ACC-DRAWER-01
+    module: order-drawer
+    priority: P0
+    type: e2e
+    scenario: 点击行内「编辑」打开订单详情抽屉
+    source: PRD §3.2 / 设计稿 frame 12:3
+    preconditions: ["已登录", "列表中存在 ORD-1001"]
+    steps:
+      - 打开 /orders?fixture=drawer
+      - 点击 ORD-1001 行的「编辑」
+    assertions:
+      - URL 包含 orderId=ORD-1001
+      - dialog 名称为「订单详情」且仅出现 1 次
+      - 遮罩覆盖全屏，点击遮罩后抽屉关闭
+    requiredEvidence: [screenshot, dom, trace]
+    automation: { status: automated, executor: playwright }
+
+  - id: ACC-DRAWER-02
+    module: order-drawer
+    priority: P0
+    type: visual
+    scenario: 抽屉打开后的关键几何关系
+    source: 设计稿 frame 12:3
+    assertions:
+      - 抽屉宽度 560 ±1 px（1440×900）
+      - 标题与关闭按钮的垂直中心差 ≤1 px
+    requiredEvidence: [screenshot, geometry-measure]
+    automation: { status: automated, executor: playwright }
+
+  - id: ACC-DRAWER-03
+    module: order-drawer
+    priority: P1
+    type: e2e
+    scenario: 无数据时显示空态
+    source: PRD §3.4
+    assertions:
+      - 显示「暂无订单」空态
+    requiredEvidence: [screenshot]
+    automation: { status: automated, executor: playwright }

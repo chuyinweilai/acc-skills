@@ -1,0 +1,26 @@
+{
+  "name": "@antskill/acc-ui-compare",
+  "version": "0.0.1",
+  "description": "设计稿 vs 实现对照（08）：用 Figma MCP 取设计稿截图/变量，按 8 条 UI rubric 打分并给证据句。",
+  "author": "cx385918",
+  "license": "MIT",
+  "main": "SKILL.md",
+  "files": [
+    "SKILL.md",
+    ".claude-skill.json",
+    "postinstall.js",
+    "preuninstall.js"
+  ],
+  "scripts": {
+    "postinstall": "node postinstall.js",
+    "preuninstall": "node preuninstall.js"
+  },
+  "keywords": [
+    "agent-skill",
+    "acceptance",
+    "ai-acceptance"
+  ],
+  "publishConfig": {
+    "registry": "https://registry.antgroup-inc.cn"
+  }
+}

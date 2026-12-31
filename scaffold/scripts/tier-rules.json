@@ -1,0 +1,11 @@
+{
+  "highRiskKeywords": ["payment", "amount", "权限", "permission", "auth", "token", "金额", "转账", "delete", "不可恢复", "状态机", "公共组件", "state machine", "risk"],
+  "acceptancePath": ".acceptance/",
+  "generatedFiles": ["package-lock.json", "pnpm-lock.yaml", "yarn.lock", "node_modules/"],
+  "minP0ForL3": 3,
+  "maxP0": 7,
+  "history": {
+    "escapeDefects": [],
+    "flakyWindow": 3
+  }
+}

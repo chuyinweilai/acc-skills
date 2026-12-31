@@ -1,0 +1,17 @@
+{
+  "name": "acc-blindtest",
+  "package": "@antskill/acc-blindtest",
+  "targets": [
+    {
+      "tool": "claude-code",
+      "path": ".claude/skills"
+    },
+    {
+      "tool": "codefuse",
+      "path": ".codefuse/fuse/skills"
+    }
+  ],
+  "files": {
+    "SKILL.md": "SKILL.md"
+  }
+}

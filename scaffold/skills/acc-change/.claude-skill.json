@@ -1,0 +1,17 @@
+{
+  "name": "acc-change",
+  "package": "@antskill/acc-change",
+  "targets": [
+    {
+      "tool": "claude-code",
+      "path": ".claude/skills"
+    },
+    {
+      "tool": "codefuse",
+      "path": ".codefuse/fuse/skills"
+    }
+  ],
+  "files": {
+    "SKILL.md": "SKILL.md"
+  }
+}

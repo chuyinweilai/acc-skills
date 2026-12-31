@@ -1,0 +1,13 @@
+{
+  "name": "acc-verifier",
+  "package": "@antskill/acc-verifier",
+  "targets": [
+    { "tool": "claude-code", "path": ".claude/skills" },
+    { "tool": "codefuse", "path": ".codefuse/fuse/skills" }
+  ],
+  "files": {
+    "SKILL.md": "SKILL.md",
+    "references/": "references/",
+    "schemas/": "schemas/"
+  }
+}

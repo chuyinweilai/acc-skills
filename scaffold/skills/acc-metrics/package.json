@@ -1,0 +1,26 @@
+{
+  "name": "@antskill/acc-metrics",
+  "version": "0.0.1",
+  "description": "度量与成本（06）：把 verdict/manifest/盲测/人工复核汇总成月度报告，记成本一行与逃逸缺陷回流。",
+  "author": "cx385918",
+  "license": "MIT",
+  "main": "SKILL.md",
+  "files": [
+    "SKILL.md",
+    ".claude-skill.json",
+    "postinstall.js",
+    "preuninstall.js"
+  ],
+  "scripts": {
+    "postinstall": "node postinstall.js",
+    "preuninstall": "node preuninstall.js"
+  },
+  "keywords": [
+    "agent-skill",
+    "acceptance",
+    "ai-acceptance"
+  ],
+  "publishConfig": {
+    "registry": "https://registry.antgroup-inc.cn"
+  }
+}

@@ -1,0 +1,13 @@
+{
+  "changeId": "order-drawer-refresh",
+  "commit": "9f2c1ab",
+  "runId": "local-20261231-01",
+  "generatedAt": "2026-12-31T12:30:00+08:00",
+  "environment": { "browser": "chromium 143", "viewport": "1440x900", "os": "macOS 15", "baseline": "main@9f2c1ab" },
+  "items": [
+    { "acceptanceId": "ACC-DRAWER-01", "status": "evidence_ready", "files": ["evidence/screenshots/drawer-open.png", "evidence/traces/drawer-open.zip"], "producedBy": "playwright", "exitCode": 0 },
+    { "acceptanceId": "ACC-DRAWER-02", "status": "evidence_ready", "files": ["evidence/geometry.json"], "producedBy": "playwright", "exitCode": 0 },
+    { "acceptanceId": "ACC-DRAWER-03", "status": "evidence_ready", "files": ["evidence/screenshots/empty.png"], "producedBy": "playwright", "exitCode": 0 }
+  ],
+  "missing": []
+}

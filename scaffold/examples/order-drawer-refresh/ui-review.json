@@ -1,0 +1,15 @@
+{
+  "changeId": "order-drawer-refresh",
+  "commit": "9f2c1ab",
+  "g0": { "pass": true, "reason": "Main content visible and usable." },
+  "items": [
+    { "id": "UI-1", "score": 2, "evidence": "Screen 2, body: 留白均匀，抽屉上下间距一致。" },
+    { "id": "UI-2", "score": 2, "evidence": "Screen 2, header: 标题与关闭按钮垂直中心差 0.4px，对齐合格。" },
+    { "id": "UI-3", "score": 2, "evidence": "Screen 2, 全屏: 无重叠无裁切，长列表可滚动。" },
+    { "id": "UI-4", "score": 2, "evidence": "Screen 2, 金额区: 显示 ORD-1001 金额 ¥1,200.00 与数据一致。" },
+    { "id": "UI-5", "score": 2, "evidence": "Screen 2, 标题: 长文本按规范省略，无断词。" },
+    { "id": "UI-6", "score": 2, "evidence": "axe 报告: 无 serious/critical 违规。" },
+    { "id": "UI-7", "score": 2, "evidence": "Screen 2, 按钮: 主按钮/禁用态可辨。" },
+    { "id": "UI-8", "score": 2, "evidence": "结构摘要: 颜色/间距均取自 --color-primary 等变量。" }
+  ]
+}

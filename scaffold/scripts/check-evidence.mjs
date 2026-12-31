@@ -16,13 +16,19 @@ const verdictPath = join(dir, 'verdict.json');
 const modelPath = join(dir, 'acceptance-model.yaml');
 const manifestPath = join(dir, 'evidence-manifest.json');
 
-if (!existsSync(verdictPath)) errors.push('缺少 verdict.json');
-if (!existsSync(modelPath)) errors.push('缺少 acceptance-model.yaml');
-if (!existsSync(manifestPath)) errors.push('缺少 evidence-manifest.json');
+// 判据与证据是"采证据"阶段的必备；verdict 是"裁决"阶段的产物。
+// 还没有 verdict.json = 还没走到裁决，不算错（不要把它当 FAIL）。
+const hasModel = existsSync(modelPath);
+const hasManifest = existsSync(manifestPath);
+const hasVerdict = existsSync(verdictPath);
+
+if (!hasModel) errors.push('缺少 acceptance-model.yaml');
+if (!hasManifest) errors.push('缺少 evidence-manifest.json');
+if (!hasVerdict) warnings.push('尚无 verdict.json（还没做独立裁决）——先跑 acc-verifier，再回来做门禁');
 
 let verdict = null, manifest = null;
-if (existsSync(verdictPath)) verdict = JSON.parse(readFileSync(verdictPath, 'utf8'));
-if (existsSync(manifestPath)) manifest = JSON.parse(readFileSync(manifestPath, 'utf8'));
+if (hasVerdict) verdict = JSON.parse(readFileSync(verdictPath, 'utf8'));
+if (hasManifest) manifest = JSON.parse(readFileSync(manifestPath, 'utf8'));
 
 if (verdict && manifest) {
   if (verdict.commit !== manifest.commit) errors.push(`commit 不一致: verdict=${verdict.commit} manifest=${manifest.commit}`);

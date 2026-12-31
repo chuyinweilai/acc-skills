@@ -105,7 +105,7 @@ Agent 会自己做两件事：
 
 ```bash
 node .acceptance/scripts/tier.mjs --files src/pages/List.tsx          # 这次改动 → L1/L2/L3 分级
-node .acceptance/scripts/check-evidence.mjs --dir .acceptance/changes/<change-id>   # 证据契约校验
+node .acceptance/scripts/check-evidence.mjs --dir .acceptance/changes/<change-id>   # 证据契约校验（还没 verdict 时只给提示，不算错）
 node .acceptance/scripts/gate.mjs --verdict .acceptance/changes/<change-id>/verdict.json
 ```
 

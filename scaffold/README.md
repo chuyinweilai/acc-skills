@@ -11,7 +11,7 @@ scripts/
   tier-rules.json      # 分级规则（高风险关键词、生成文件、历史）
   merge-verdicts.mjs   # 双模型裁决合并 -> verdict.json（ESCALATED 机制）
   gate.mjs             # 机械门禁：非 PASS 退出非 0
-  check-evidence.mjs   # 证据契约校验（PASS 必须有指针、commit 一致、禁止自动接受基线）
+  check-evidence.mjs   # 证据契约校验（PASS 必须有指针、commit 一致、禁止自动接受基线；还没有 verdict 时只提示不算错）
   check-ui.mjs         # UI 对照 rubric 校验（逐条锚定证据、G0 前置闸）
 schemas/
   verdict.schema.json

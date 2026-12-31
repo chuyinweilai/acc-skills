@@ -1,6 +1,6 @@
 {
   "name": "@antskill/acc-verifier",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "description": "AI 验收的独立裁决 skill（acc-*）：在全新上下文中依据冻结的 acceptance-model 逐条给 PASS/FAIL/BLOCKED/WAIVED，P0 可双模型；禁止读取 Builder 的会话与完成摘要。",
   "author": "cx385918",
   "license": "MIT",
@@ -10,21 +10,24 @@
     "references/",
     "schemas/",
     ".claude-skill.json",
-    "postinstall.js",
-    "preuninstall.js"
+    "README.md"
   ],
   "scripts": {
-    "postinstall": "node postinstall.js",
-    "preuninstall": "node preuninstall.js"
+    "postinstall": "agent-skill-installer install",
+    "preuninstall": "agent-skill-installer uninstall",
+    "test": "agent-skill-installer install --dry-run"
   },
   "keywords": [
+    "claude-code",
     "agent-skill",
     "acceptance",
     "verifier",
-    "ai-acceptance",
-    "ui-acceptance"
+    "ai-acceptance"
   ],
   "publishConfig": {
     "registry": "https://registry.antgroup-inc.cn"
+  },
+  "dependencies": {
+    "@agentskill/installer": "^1.0.0"
   }
 }

@@ -15,5 +15,6 @@
     "SKILL.md": "SKILL.md",
     "references/": "references/",
     "schemas/": "schemas/"
-  }
+  },
+  "autoUpdate": false
 }

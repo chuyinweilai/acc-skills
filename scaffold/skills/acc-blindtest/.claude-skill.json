@@ -13,5 +13,6 @@
   ],
   "files": {
     "SKILL.md": "SKILL.md"
-  }
+  },
+  "autoUpdate": false
 }

@@ -1,6 +1,6 @@
 {
   "name": "@antskill/acc-metrics",
-  "version": "0.0.1",
+  "version": "0.1.0",
   "description": "度量与成本（06）：把 verdict/manifest/盲测/人工复核汇总成月度报告，记成本一行与逃逸缺陷回流。",
   "author": "cx385918",
   "license": "MIT",

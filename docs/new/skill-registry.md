@@ -28,21 +28,33 @@
 
 ## 2\. 六个环节的总表
 
-| 环节 | 需要什么 | 现有/建议的 skill | 状态 | 形态 | 谁负责 | 说明 |
-| --- | --- | --- | --- | --- | --- | --- |
-| **① 判据前置与冻结** | PRD/系分/设计稿 → 可判定验收项 + 冻结 | `ai-regression-acceptance`（入口） | **改造** | skill | 前端/QA | 已发布 v0.1.0；要补 `status: frozen` + `version/hash`、变更记录（01.6） |
-| | 验收项评审（owner 审批、变更 5 步） | `acc-change`（新） | **待建** | skill | QA | 承载 01.6 的 5 步变更：新增/修订/作废、`changeReason`、受影响重跑 |
-| | 清单驱动人工验收 | `acc-checklist`（新） | **待建** | skill + 模板 | QA | 对应 01.5：A 先决 → B 证据可信度 → C 逐条 P0 → D 原始证据 → E 机器判不了 → F 结论 → R 问题记录 |
-| **② 证据采集** | 真浏览器跑 P0、截图/几何/axe/trace | `ai-regression-acceptance` 的 Playwright 模板 | **已有** | skill | 前端 | 先复用；Playwright 模板 + `toHaveScreenshot` 基线 |
-| | 设计稿对照（设计稿 vs 页面） | `acc-ui-compare`（新） | **待建** | skill | UED/前端 | Figma MCP（`get_screenshot`/`get_variable_defs`）+ 8 条 UI rubric（08） |
-| | 证据契约校验 | `check-evidence.mjs` / `check-ui.mjs` | **已有** | 脚本 | 前端 | 脚手架已有；CI 里跑 |
-| **③ 独立裁决** | 新上下文、逐条 PASS/FAIL/BLOCKED/WAIVED | `acc-verifier`（新） | **待建** | skill | 验收 Agent 设计者 | 03 协议 + 03.5 双模型；**必须禁止读 Builder 会话** |
-| | 双模型合并 / 升级 | `merge-verdicts.mjs` | **已有** | 脚本 | 前端 | 脚手架已有；`ESCALATED` 出口 |
-| | 多 judge / 多次 pass | `acc-verifier` 内部可选 | **待建** | 配置 | 验收 Agent 设计者 | 03.5：同模型 3 个种子，不一致 = 升级信号 |
-| **④ 盲测校准** | 有答案的盲测集、漏检率、缺陷注入 | `acc-blindtest`（新） | **待建** | skill | QA/测试开发 | 04 章节：seed defects 类别、计分、Wilson CI、缺陷注入造样本 |
-| **⑤ CI 门禁** | required check、失败路由、CODEOWNERS | `gate.mjs` + CI 配置 | **已有** | 脚本 + 仓库配置 | DevOps/前端 | 脚手架已有；05 协议 |
-| | 分级触发 | `tier.mjs` + `tier-rules.json` | **已有** | 脚本 | 前端 | 脚手架已有；04.5 规则表 |
-| **⑥ 度量复盘** | 指标、成本口径、逃逸缺陷回流 | `acc-metrics`（新） | **待建** | skill + 脚本 | 前端负责人 | 06 章节：月度报告、成本一行、逃逸缺陷归因 |
+| 环节 | 需要什么 | skill | 状态 | 说明 |
+| --- | --- | --- | --- | --- |
+| **① 判据前置与冻结** | PRD/Figma/系分 → 可判定验收项 | `acc-model` | **已有 0.1.0** | 从 PRD/Figma/系分/UAT 生成 `acceptance-model.yaml`；人只给材料 + 确认 |
+| | 回看 fe-specs 的功能验收清单 | `acc-review` | **已有 0.1.0** | 把开发视角 spec 改写成验收视角 + 缺口清单 |
+| | 验收项评审 / 变更 5 步 | `acc-change` | **已有 0.1.0** | 01.6：新增/修订/作废、changeReason、受影响重跑 |
+| | 清单驱动人工验收 | `acc-checklist` | **已有 0.1.0** | 01.5：A 先决 → B 证据可信度 → C 逐条 P0 → D 原始证据 → E 机器判不了 → F 结论 → R 问题记录 |
+| **② 证据采集** | 真浏览器跑 P0、截图/几何/axe/trace | `ai-regression-acceptance` 的 Playwright 模板 | **已有** | 复用；`toHaveScreenshot` 基线 |
+| | 设计稿对照（设计稿 vs 页面） | `acc-ui-compare` | **已有 0.1.0** | Figma MCP / figma-cli + 8 条 UI rubric（08） |
+| | 证据契约校验 | `check-evidence.mjs` / `check-ui.mjs` | **已有** | 脚本，CI 里跑 |
+| **③ 独立裁决** | 新上下文、逐条 PASS/FAIL/BLOCKED/WAIVED | `acc-verifier` | **已有 0.1.0** | 03 协议 + 03.5 双模型；**禁止读 Builder 会话** |
+| | 双模型合并 / 升级 | `merge-verdicts.mjs` | **已有** | `ESCALATED` 出口 |
+| **④ 盲测校准** | 有答案的盲测集、漏检率、缺陷注入 | `acc-blindtest` | **已有 0.1.0** | 04：seed defects、FAR/FRR、Wilson CI |
+| **⑤ CI 门禁** | required check、失败路由 | `gate.mjs` + CI 配置 | **已有** | 05 协议 |
+| | 分级触发 | `tier.mjs` + `tier-rules.json` | **已有** | 04.5 规则表 |
+| **⑥ 度量复盘** | 指标、成本口径、逃逸缺陷回流 | `acc-metrics` | **已有 0.1.0** | 06：月度报告、成本一行、逃逸缺陷归因 |
+
+### 输入材料（给 acc-model 的）
+
+| 材料 | 必须？ | 说明 |
+| --- | --- | --- |
+| PRD / 需求 | ✅ 必须 | 判据主来源 |
+| Figma / 设计稿 | 有 UI 时 ✅ | 视觉基准 |
+| 前端系分 | 可选 | 组件/路由/状态 |
+| 后端系分 | 可选 | 接口契约/异常码（没有 → 接口项 BLOCKED） |
+| UAT 问题清单 | 可选 | **回归素材**，不是判据 |
+
+> **前端系分不是本工具产出**（它是开发前设计，由前端/fe-spec-spec 产出）；本工具产出的是**验收模型 / verdict / checklist**。
 
 ## 3\. 逐个 skill 的登记
 
@@ -53,41 +65,55 @@
 - **要补的两处**：① 冻结字段 `status: frozen` + `version/sha256`；② 变更后只重跑受影响项（接 04.5）
 - **别做的**：不要和 `fe-spec-*` 合并；不要重做一个新入口
 
-### 3.2 `acc-change`（待建）
+### 3.1b `acc-model`（已有 0.1.0）
+
+- **做什么**：从 PRD / Figma / 前后端系分 / UAT 问题清单 生成 `acceptance-model.yaml`（3–5 条 P0 + 可观察期望 + 证据类型 + 来源回溯）
+- **谁做**：人只**给材料 + 确认**；YAML 由 AI 写
+- **硬件规则**：不从实现反推；不写"符合预期"；P0 3–7；owner 不能是实现者；缺材料 → 该条 BLOCKED
+- **输出**：`acceptance-model.yaml`（draft → owner 确认 → frozen）+ `open-questions.md`
+
+### 3.1c `acc-review`（已有 0.1.0）
+
+- **做什么**：回看 **fe-specs 的功能验收清单**（spec.md 的功能链路断言/边界场景/处理规则），按验收判据标准逐条审查
+- **查什么**：可观察 / 可判定 / 有证据类型 / 有边界反向 / 可复现 / 可回溯 / 有优先级 / 不越界（UED）
+- **为什么**：fe-specs 的清单是**开发视角**，不能直接当最终判据
+- **输出**：改写后的 `acceptance-model.yaml` + `gap-list.md`（缺口清单）
+
+### 3.2 `acc-change`（已有 0.1.0）
 
 - **做什么**：走 01.6 的 5 步变更——新增/修订/作废验收项、写 `changeReason`、`version+1`、sha256 重算、标记 `superseded`
 - **硬规则**：不允许删除失败项、不许改宽判据、不许把 P0 降级绕过 FAIL；owner 不能批自己
 - **最小可用**：一个 SKILL.md + 一个 yaml 字段片段 + 一条 "5 分钟内走完" 的示例
 
-### 3.3 `acc-checklist`（待建）
+### 3.3 `acc-checklist`（已有 0.1.0）
 
 - **做什么**：按 01.5 生成/填充一份可勾选清单
 - **输入**：verdict.json + acceptance-model + evidence-manifest
 - **输出**：填好的 checklist（A–F + R 区），验收人只勾不重写
 - **要点**：每条 P0 必须有两栏"机器结论 + 人复核结论"；R 区不一致要归类到 01/02/03/没执行
 
-### 3.4 `acc-verifier`（待建 · 核心）
+### 3.4 `acc-verifier`（已有 0.1.0 · 核心）
 
 - **做什么**：fresh context 的独立裁决（03），P0 用双模型（03.5），输出 `verdict.json`
 - **必须**：新上下文、只给冻结验收模型 + PRD 原文 + 候选 commit + 原始证据；**禁止读 Builder 的会话/总结**；PASS 必须带证据指针与 actual
 - **附带**：`verifiers` / `disagreements` / `ESCALATED`；可选 3 pass 一致性
 - **危险点**：如果它和 Builder 在同一个会话里跑，就不叫独立，等于白做
 
-### 3.5 `acc-ui-compare`（待建）
+### 3.5 `acc-ui-compare`（已有 0.1.0）
 
 - **做什么**：设计稿 vs 实现的对照（08）：Figma MCP 取 `get_screenshot` + `get_variable_defs`，按 8 条 rubric 打分并给证据句
 - **明确边界**：只做"可判定的设施"；"好不好看/是否符合设计意图"留 UED 人裁
 - **证据**：渲染证据（截图/几何/axe）+ 结构证据（DOM/token）两份都要
 - **注意**：不要把设计稿截图当 pixel baseline
 
-### 3.6 `acc-blindtest`（待建）
+### 3.6 `acc-blindtest`（已有 0.1.0）
 
 - **做什么**：04 盲测——样本集、seed defects、计分（FAR/P0 拦截率/FRR）、Wilson CI、报告
 - **输入**：盲测集（有标准答案）；缺陷注入（可借 FigmaEval 的缺陷类别做参照）
 - **输出**：盲测报告 + 漏检归类（缺验收项 / 缺证据 / 裁决错 / 没执行）
 - **准入**：n ≥ 20–30，含 ≥3 条 P0；P0 拦截率 100%
 
-### 3.7 `acc-metrics`（待建）
+### 3.7 `acc-metrics`（已有 0.1.0）
 
 - **做什么**：把 verdict/manifest/盲测/人工复核/CI 数据汇成月度报告
 - **指标**：FAR、P0 拦截率、FRR、可判定率、逃逸缺陷、平均人工分钟、拦截/验收次数、不一致率

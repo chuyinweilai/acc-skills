@@ -9,7 +9,7 @@ AI 验收方案（AI Acceptance）的文档、脚手架与 `acc-*` skills。
   - `scripts/`：`tier` / `gate` / `check-evidence` / `check-ui` / `merge-verdicts`（零依赖 Node）
   - `schemas/`：verdict / 单模型输出 / evidence-manifest / ui-rubric
   - `templates/`：verifier prompt、PR 模板、变更请求
-  - `skills/acc-*`：6 个验收 skill 包（待建/骨架）
+  - `skills/acc-*`：8 个验收 skill 包（acc-model / acc-review / acc-verifier / acc-change / acc-checklist / acc-ui-compare / acc-blindtest / acc-metrics）
   - `examples/`：完整示例
 
 ## 安装 / 使用
@@ -43,14 +43,18 @@ ls ~/.codex/skills/ | grep acc-       # Codex 用户
 
 你只需要**把验收要用的材料给 Agent**，不要自己写任何文件：
 
-- **PRD / 需求说明**（必须）
-- 设计稿 / Figma 节点（有 UI 时）
-- 前后端系分（可选）
-- 改动范围：PR / commit / diff（可选，开发后补）
+| 材料 | 必须？ | 说明 |
+| --- | --- | --- |
+| PRD / 需求说明 | ✅ 必须 | 判据主来源（要能指到章节） |
+| 设计稿 / Figma 节点 | 有 UI 时 ✅ | 视觉基准（给 node 链接/截图） |
+| 前端系分 | 可选 | 组件/路由/状态，让 P0 更具体 |
+| 后端系分 | 可选 | 接口契约/异常码（没有就接口项 BLOCKED） |
+| UAT 问题清单 | 可选 | **回归素材**，不是判据（"已修 bug 不是'什么算对'"） |
+| 改动范围（PR/commit/diff） | 可选 | 开发后补 |
 
 **一句话对 Agent 说**（任何 CLI 里）：
 
-> 按 `acc-*` 的验收流程，用这份 PRD 生成验收模型：`<PRD 链接或正文>`，change-id 叫 `<change-id>`。
+> 用 **acc-model**，基于这份 PRD（+ Figma / 系分 / UAT）生成验收模型，change-id 叫 `<change-id>`：`<链接或正文>`
 
 ### 第 2 步：AI 生成「验收模型」（人只确认）
 
@@ -69,6 +73,8 @@ Agent 会自己做两件事：
 > 注意：`owner` 必须是需求方 / QA / UED 中的人，**不能是实现者自己**。
 
 > 想看看生成结果长什么样：`scaffold/examples/order-drawer-refresh/acceptance-model.yaml`。
+>
+> **已有 fe-specs 的功能验收清单？** 让 **acc-review** 回看一下：把开发视角的 spec 清单改写成验收视角的 `acceptance-model.yaml` + 缺口清单（可观察/可判定/证据类型/边界/可回溯/优先级）。
 
 ### 第 3 步：让 AI 去采证据（真浏览器）
 
@@ -114,16 +120,32 @@ node .acceptance/scripts/gate.mjs --verdict .acceptance/changes/<change-id>/verd
 
 | 你想干嘛 | 对 Agent 说 | skill |
 | --- | --- | --- |
-| 定判据（PRD → 验收项） | "基于 PRD 生成验收模型和测分" | 入口 `ai-regression-acceptance` |
+| 定判据（PRD/Figma → 验收项） | "用 acc-model，基于 PRD 生成验收模型" | `acc-model` |
+| 回看 fe-specs 的验收清单 | "用 acc-review 回看这个 spec 的功能验收清单" | `acc-review` |
 | 采证据、跑 P0 | "用 Playwright 跑 P0，出证据清单" | `ai-regression-acceptance` 的 Playwright 模板 |
 | 独立裁决 | "用 acc-verifier 对这个 commit 做独立裁决" | `acc-verifier` |
 | 设计稿 vs 实现对照 | "用 acc-ui-compare 对设计稿" | `acc-ui-compare` |
-| 需求变了改判据 | "按变更流程改验收模型" | `acc-change` |
-| 人工验收清单 | "生成 acceptance checklist" | `acc-checklist` |
+| 需求变了改判据 | "用 acc-change 改验收模型" | `acc-change` |
+| 人工验收清单 | "用 acc-checklist 生成清单" | `acc-checklist` |
 | 盲测校准验收器 | "跑 acc-blindtest" | `acc-blindtest` |
 | 月度指标 | "出 acc-metrics 月报" | `acc-metrics` |
 
-> 目前 6 个 `acc-*` 是**骨架**（0.0.1），等跑通一个真实 change 再补全。
+> 8 个 `acc-*`（+ 入口 `ai-regression-acceptance`）现在是 **0.1.0 可用版**。
+
+### 一次验收会产出什么
+
+```
+.acceptance/changes/<change-id>/
+├── acceptance-model.yaml     # 判据（acc-model / acc-review 产出）
+├── open-questions.md         # 有歧义/缺材料时
+├── evidence/                 # 截图 / trace / network / console / axe / geometry
+├── evidence-manifest.json    # 证据清单（缺什么 missing）
+├── ui-review.json            # UI 对照（有 UI 时）
+├── verdict-a.json / verdict-b.json   # 双模型裁决（可选）
+├── verdict.json              # 最终裁决
+├── checklist.md              # 人工验收清单（A–F + R 区）
+└── gap-list.md               # acc-review 的缺口清单（可选）
+```
 
 ### 一键把示例跑一遍
 

@@ -1,0 +1,29 @@
+{
+  "name": "@antskill/acc-model",
+  "version": "0.1.0",
+  "description": "从 PRD / Figma / 前后端系分 / UAT 问题清单生成验收模型 acceptance-model.yaml（3–5 条 P0 + 证据要求 + 来源回溯），人只确认与冻结。",
+  "author": "cx385918",
+  "license": "MIT",
+  "main": "SKILL.md",
+  "files": [
+    "SKILL.md",
+    ".claude-skill.json",
+    "postinstall.js",
+    "preuninstall.js"
+  ],
+  "scripts": {
+    "postinstall": "node postinstall.js",
+    "preuninstall": "node preuninstall.js"
+  },
+  "keywords": [
+    "agent-skill",
+    "acceptance",
+    "acceptance-model",
+    "prd",
+    "figma",
+    "ai-acceptance"
+  ],
+  "publishConfig": {
+    "registry": "https://registry.antgroup-inc.cn"
+  }
+}

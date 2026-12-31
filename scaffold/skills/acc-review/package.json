@@ -1,0 +1,28 @@
+{
+  "name": "@antskill/acc-review",
+  "version": "0.1.0",
+  "description": "回看 fe-specs 的功能验收清单：按验收判据标准逐条审查，改写为 acceptance-model.yaml + 缺口清单。开发视角清单不能直接当最终判据。",
+  "author": "cx385918",
+  "license": "MIT",
+  "main": "SKILL.md",
+  "files": [
+    "SKILL.md",
+    ".claude-skill.json",
+    "postinstall.js",
+    "preuninstall.js"
+  ],
+  "scripts": {
+    "postinstall": "node postinstall.js",
+    "preuninstall": "node preuninstall.js"
+  },
+  "keywords": [
+    "agent-skill",
+    "acceptance",
+    "review",
+    "fe-specs",
+    "ai-acceptance"
+  ],
+  "publishConfig": {
+    "registry": "https://registry.antgroup-inc.cn"
+  }
+}

@@ -1,6 +1,6 @@
 {
   "name": "@antskill/acc-verifier",
-  "version": "0.0.1",
+  "version": "0.1.0",
   "description": "AI 验收的独立裁决 skill（acc-*）：在全新上下文中依据冻结的 acceptance-model 逐条给 PASS/FAIL/BLOCKED/WAIVED，P0 可双模型；禁止读取 Builder 的会话与完成摘要。",
   "author": "cx385918",
   "license": "MIT",
@@ -17,7 +17,13 @@
     "postinstall": "node postinstall.js",
     "preuninstall": "node preuninstall.js"
   },
-  "keywords": ["agent-skill", "acceptance", "verifier", "ai-acceptance", "ui-acceptance"],
+  "keywords": [
+    "agent-skill",
+    "acceptance",
+    "verifier",
+    "ai-acceptance",
+    "ui-acceptance"
+  ],
   "publishConfig": {
     "registry": "https://registry.antgroup-inc.cn"
   }

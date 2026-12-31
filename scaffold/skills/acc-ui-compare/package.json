@@ -1,6 +1,6 @@
 {
   "name": "@antskill/acc-ui-compare",
-  "version": "0.0.1",
+  "version": "0.1.0",
   "description": "设计稿 vs 实现对照（08）：用 Figma MCP 取设计稿截图/变量，按 8 条 UI rubric 打分并给证据句。",
   "author": "cx385918",
   "license": "MIT",

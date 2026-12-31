@@ -1,6 +1,6 @@
 {
   "name": "@antskill/acc-checklist",
-  "version": "0.0.1",
+  "version": "0.1.0",
   "description": "人工验收清单（01.5）：根据 verdict + evidence 生成可勾选清单，机器结论与人复核两栏。",
   "author": "cx385918",
   "license": "MIT",

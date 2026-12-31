@@ -15,58 +15,74 @@
     {
       "name": "ai-regression-acceptance",
       "stage": "01/02",
-      "status": "modify",
+      "status": "exists",
       "form": "skill",
       "owner": "前端/QA",
-      "gap": "补 frozen/version/hash 与变更后仅重跑受影响项"
+      "note": "入口：PRD→测分→验收模型→回归→报告（外部 skill，沿用）"
+    },
+    {
+      "name": "acc-model",
+      "stage": "01",
+      "status": "exists",
+      "form": "skill",
+      "owner": "QA",
+      "note": "从 PRD/Figma/系分 生成 acceptance-model.yaml；人只给材料+确认"
+    },
+    {
+      "name": "acc-review",
+      "stage": "01",
+      "status": "exists",
+      "form": "skill",
+      "owner": "QA",
+      "note": "回看 fe-specs 的功能验收清单：改写为 acceptance-model + 缺口清单"
     },
     {
       "name": "acc-change",
       "stage": "01",
-      "status": "todo",
+      "status": "exists",
       "form": "skill",
       "owner": "QA",
-      "gap": "01.6 的 5 步变更、changeReason/version+1/superseded"
+      "note": "01.6 的 5 步变更、changeReason/version+1/superseded"
     },
     {
       "name": "acc-checklist",
       "stage": "01",
-      "status": "todo",
+      "status": "exists",
       "form": "skill",
       "owner": "QA",
-      "gap": "01.5 清单：A–F + R 区、机器结论 + 人复核两栏"
+      "note": "01.5 清单：A–F + R 区、机器结论 + 人复核两栏"
     },
     {
       "name": "acc-verifier",
       "stage": "03",
-      "status": "todo",
+      "status": "exists",
       "form": "skill",
       "owner": "验收 Agent 设计者",
-      "gap": "fresh context + 双模型 + ESCALATED，禁止读 Builder 会话"
+      "note": "fresh context + 双模型 + ESCALATED，禁止读 Builder 会话"
     },
     {
       "name": "acc-ui-compare",
       "stage": "02",
-      "status": "todo",
+      "status": "exists",
       "form": "skill",
       "owner": "UED/前端",
-      "gap": "Figma MCP + 8 条 UI rubric（08）"
+      "note": "Figma + 8 条 UI rubric（08）"
     },
     {
       "name": "acc-blindtest",
       "stage": "04",
-      "status": "todo",
+      "status": "exists",
       "form": "skill",
       "owner": "QA/测试开发",
-      "gap": "seed defects、FAR/FRR、Wilson CI"
+      "note": "seed defects、FAR/FRR、Wilson CI"
     },
     {
       "name": "acc-metrics",
       "stage": "06",
-      "status": "todo",
+      "status": "exists",
       "form": "skill",
       "owner": "前端负责人",
-      "gap": "月度报告、成本一行、逃逸缺陷归因"
+      "note": "月度报告、成本一行、逃逸缺陷归因"
     }
   ],
   "scripts": [
@@ -102,5 +118,20 @@
     "installer": "tnpx @antskill/agentic-installer <pkg>",
     "script": "scaffold/skills/publish.mjs",
     "status_note": "本地包结构已就绪(package.json/.claude-skill.json/postinstall)；发布前需 tnpm login"
-  }
+  },
+  "inputs": [
+    "PRD（必须）",
+    "Figma（有 UI 时）",
+    "前端系分（可选）",
+    "后端系分（可选）",
+    "UAT 问题清单（可选，回归素材）"
+  ],
+  "outputs": [
+    "acceptance-model.yaml",
+    "evidence/ + evidence-manifest.json",
+    "ui-review.json",
+    "verdict.json（+-a/-b）",
+    "checklist.md",
+    "gap-list.md（acc-review）"
+  ]
 }

@@ -1,0 +1,19 @@
+{
+  "name": "acc-model",
+  "package": "@antskill/acc-model",
+  "targets": [
+    {
+      "tool": "claude-code",
+      "path": ".claude/skills"
+    },
+    {
+      "tool": "codefuse",
+      "path": ".codefuse/fuse/skills"
+    }
+  ],
+  "files": {
+    "SKILL.md": "SKILL.md",
+    "references/": "references/",
+    "schemas/": "schemas/"
+  }
+}

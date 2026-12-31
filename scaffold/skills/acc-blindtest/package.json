@@ -1,6 +1,6 @@
 {
   "name": "@antskill/acc-blindtest",
-  "version": "0.0.1",
+  "version": "0.1.0",
   "description": "验收器盲测校准（04）：用有标准答案的样本测漏检率、P0 拦截率、误报率。",
   "author": "cx385918",
   "license": "MIT",

@@ -19,13 +19,15 @@ schemas/
   evidence-manifest.schema.json
   ui-rubric.json       # UI 对照 rubric v0（8 条，0/1/2）——来自 Figma 做法借鉴
 skills/
-  registry.json        # Skill 登记表（与语雀 09 同步）：6 个 acc-* 待建 + 脚本/入口状态
-  acc-verifier/SKILL.md      # 骨架：独立裁决（fresh context + 双模型）
-  acc-change/SKILL.md        # 骨架：验收模型轻量变更 5 步
-  acc-checklist/SKILL.md     # 骨架：人工验收清单
-  acc-ui-compare/SKILL.md    # 骨架：设计稿 vs 实现（8 条 UI rubric）
-  acc-blindtest/SKILL.md     # 骨架：盲测校准
-  acc-metrics/SKILL.md       # 骨架：度量与成本
+  registry.json        # Skill 登记表（与语雀 09 同步）
+  acc-model/SKILL.md         # 从 PRD/Figma/系分 生成 acceptance-model.yaml
+  acc-review/SKILL.md        # 回看 fe-specs 的功能验收清单 → acceptance-model + 缺口
+  acc-verifier/SKILL.md      # 独立裁决（fresh context + 双模型）
+  acc-change/SKILL.md        # 验收模型轻量变更 5 步
+  acc-checklist/SKILL.md     # 人工验收清单
+  acc-ui-compare/SKILL.md    # 设计稿 vs 实现（8 条 UI rubric）
+  acc-blindtest/SKILL.md     # 盲测校准
+  acc-metrics/SKILL.md       # 度量与成本
 templates/
   pr-template.md       # PR 模板片段（acceptance / requiredEvidence / 级别）
   verifier-prompt.md   # Verifier prompt（03 协议，双模型各自跑一份）
